@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Moon Cleaner AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--line:#29374d;--text:#eef4ff;--muted:#a8b5c9;--accent:#8ee3c0;--gold:#f7d67a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2b43,var(--bg) 55%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
+    main{max-width:850px;margin:auto;padding:26px 16px 50px}.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+    .moon{font-size:42px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(27px,6vw,40px);margin:2px 0}.sub{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{background:linear-gradient(145deg,#18263a,#111b2b);border:1px solid var(--line);border-radius:18px;padding:17px}
+    .wide{grid-column:1/-1}.label{font-size:13px;color:var(--muted)}.value{font-size:27px;font-weight:750;margin-top:5px}
+    .status{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:650;margin-top:10px}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+    button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;font-size:15px;background:var(--accent);color:#092019;width:100%;margin-top:12px}
+    button.secondary{background:#26364d;color:var(--text);border:1px solid #3b4c65}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .note{color:var(--muted);font-size:13px;line-height:1.5}.bar{height:10px;border-radius:99px;background:#29374d;overflow:hidden;margin-top:12px}
+    .fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+    ul{padding-left:19px;color:var(--muted);line-height:1.7}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.actions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="moon">🌕</div>
+    <div><div class="eyebrow">Proyecto de automatización</div><h1>Moon Cleaner AI</h1><p class="sub">Panel de control y seguimiento</p></div>
+  </header>
+
+  <section class="grid">
+    <article class="card"><div class="label">Dinero registrado</div><div class="value" id="cash">$302</div></article>
+    <article class="card"><div class="label">Contenedor</div><div class="value" id="capacity">0 / 12 kg</div><div class="bar"><div class="fill" id="fill"></div></div></article>
+    <article class="card wide">
+      <div class="label">Estado del ayudante</div>
+      <div class="status"><span class="dot"></span><span id="state">Panel listo · sin conexión al juego</span></div>
+      <p class="note">Este panel es una maqueta de seguimiento. No inicia sesión en Roblox ni controla el personaje dentro de la experiencia.</p>
+    </article>
+    <article class="card wide">
+      <div class="label">Acciones de seguimiento</div>
+      <div class="actions">
+        <button id="add">Registrar 1 kg recogido</button>
+        <button class="secondary" id="sell">Registrar venta</button>
+      </div>
+      <button class="secondary" id="reset">Reiniciar datos de demostración</button>
+    </article>
+    <article class="card wide">
+      <strong>Próximas funciones del proyecto</strong>
+      <ul>
+        <li>Configurar la capacidad y las mejoras que quieres priorizar.</li>
+        <li>Registrar el ciclo de limpieza, depósito y compra de mejoras.</li>
+        <li>Conectar únicamente métodos de control permitidos por Roblox; no se almacenarán contraseñas ni cookies.</li>
+      </ul>
+    </article>
+  </section>
+  <p class="note" style="text-align:center;margin-top:22px">Moon Cleaner AI · Versión inicial del panel</p>
+</main>
+<script>
+  let kg = 0, cash = 302, capacity = 12;
+  const $ = id => document.getElementById(id);
+  function render(){
+    $('cash').textContent = '$' + cash;
+    $('capacity').textContent = kg + ' / ' + capacity + ' kg';
+    $('fill').style.width = Math.min(100, kg/capacity*100) + '%';
+    $('state').textContent = kg >= capacity ? 'Contenedor lleno · listo para registrar venta' : 'Panel listo · sin conexión al juego';
+  }
+  $('add').addEventListener('click',()=>{kg=Math.min(capacity,kg+1);render()});
+  $('sell').addEventListener('click',()=>{if(kg===0){$('state').textContent='No hay polvo registrado para vender';return;}kg=0;cash+=kg*0; $('state').textContent='Venta registrada en la demostración';render();});
+  $('reset').addEventListener('click',()=>{kg=0;cash=302;capacity=12;render()});
+  render();
+</script>
+</body>
+</html>
